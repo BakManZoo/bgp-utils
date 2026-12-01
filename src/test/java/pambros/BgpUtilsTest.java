@@ -131,4 +131,13 @@ public class BgpUtilsTest
 		assertEquals("222 444", it.next());
     }
 
+	@Test
+    public void testMissingWhitespace()
+    {
+    	final Collection<String> paths = toTest.parse("111{222, 333}");
+		assertEquals(2, paths.size());
+		final Iterator<String> it = paths.iterator();
+		assertEquals("111 222", it.next());
+		assertEquals("111 333", it.next());
+    }
 }

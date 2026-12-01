@@ -69,6 +69,10 @@ public class BgpUtils {
 				continue;
 			}
 			if (c == '{') {
+				if (token.length() > 0) {
+					breakDown.add(new String[] {token.toString()});
+					token.setLength(0);
+				}
 				parsingGroup = true;
 			}
 			else if (c == '}') {
